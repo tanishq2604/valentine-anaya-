@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anaya</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe4e1;
+            margin: 0;
+            overflow: hidden;
+        }
+        #container { text-align: center; }
+        .buttons { margin-top: 20px; position: relative; height: 50px; }
+        button {
+            padding: 10px 25px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #yes-btn { background-color: #ff69b4; color: white; margin-right: 10px; }
+        #no-btn { background-color: #ccc; color: #333; position: absolute; }
+        img { width: 200px; border-radius: 15px; }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <img id="valentine-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycXJueXp3YjR3eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/KztT2c4u8mYYUsHD9H/giphy.gif" alt="Cute Cat">
+        <h1 id="question">Anaya, will you be my Valentine?</h1>
+        <div class="buttons">
+            <button id="yes-btn">Yes</button>
+            <button id="no-btn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const question = document.getElementById('question');
+        const img = document.getElementById('valentine-img');
+
+        // Logic to make the "No" button run away
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // Success state
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "YAY! 🎉 See you then, Anaya!";
+            img.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycXJueXp3YjR3eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v4aDfZIs97VUyv2jU/giphy.gif";
+            noBtn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
